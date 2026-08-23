@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Флаги и столицы">
+  <title>Флаги и столицы — учим страны</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🌍 Флаги и столицы</h1>
+      <nav class="nav" id="nav">
+        <button class="nav-btn active" data-view="learn">Учить</button>
+        <button class="nav-btn" data-view="quiz">Викторина</button>
+        <button class="nav-btn" data-view="stats">Статистика</button>
+      </nav>
+    </header>
+
+    <main class="main" id="main">
+      <!-- Экран учёбы -->
+      <section class="view view--active" id="view-learn">
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="all">Все</button>
+          <button class="mode-btn" data-mode="europe">Европа</button>
+          <button class="mode-btn" data-mode="asia">Азия</button>
+          <button class="mode-btn" data-mode="americas">Америка</button>
+          <button class="mode-btn" data-mode="africa">Африка</button>
+          <button class="mode-btn" data-mode="oceania">Океания</button>
+        </div>
+        <div class="card" id="learn-card">
+          <div class="card-flag" id="learn-flag">🏳️</div>
+          <div class="card-country" id="learn-country">Страна</div>
+          <div class="card-capital" id="learn-capital">Столица</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn--secondary" id="btn-prev">← Назад</button>
+          <button class="btn btn--primary" id="btn-next">Дальше →</button>
+        </div>
+        <p class="hint">Свайпайте влево/вправо или жмите кнопки</p>
+      </section>
+
+      <!-- Экран викторины -->
+      <section class="view" id="view-quiz">
+        <div class="quiz-settings">
+          <label>
+            Режим:
+            <select id="quiz-type">
+              <option value="capital">Столица по флагу</option>
+              <option value="country">Страна по флагу</option>
+              <option value="flag">Флаг по стране</option>
+            </select>
+          </label>
+          <button class="btn btn--primary" id="btn-start-quiz">Начать</button>
+        </div>
+        <div class="quiz-game" id="quiz-game" hidden>
+          <div class="quiz-progress">
+            <span id="quiz-count">1 / 10</span>
+            <span id="quiz-score">0 ✅</span>
+          </div>
+          <div class="quiz-question" id="quiz-question">
+            <div class="quiz-flag" id="quiz-flag">🏳️</div>
+            <div class="quiz-text" id="quiz-text">Вопрос</div>
+          </div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="btn btn--primary" id="btn-next-quiz" hidden>Следующий вопрос</button>
+        </div>
+      </section>
+
+      <!-- Экран статистики -->
+      <section class="view" id="view-stats">
+        <div class="stats-card">
+          <h2>📊 Ваша статистика</h2>
+          <div class="stat-row">
+            <span>Вопросов отвечено:</span>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Правильных ответов:</span>
+            <strong id="stat-correct">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Процент верных:</span>
+            <strong id="stat-percent">0%</strong>
+          </div>
+          <div class="stat-row">
+            <span>Серия правильных:</span>
+            <strong id="stat-streak">0</strong>
+          </div>
+          <button class="btn btn--danger" id="btn-reset-stats">Сбросить</button>
+        </div>
+        <div class="install-card" id="install-card">
+          <h2>📱 Установить приложение</h2>
+          <p>Добавьте сайт на главный экран, чтобы учиться в один тап.</p>
+          <button class="btn btn--primary" id="btn-install" hidden>Установить</button>
+          <p class="ios-hint" id="ios-hint" hidden>Нажмите «Поделиться» в Safari, затем «На экран «Домой»».</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Флаги и столицы</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
